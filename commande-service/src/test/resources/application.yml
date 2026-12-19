@@ -1,0 +1,15 @@
+# Tests : ni config-service ni Eureka
+spring:
+  application:
+    name: commande-service
+  cloud:
+    config:
+      enabled: false
+  datasource:
+    url: jdbc:h2:mem:commande;DB_CLOSE_DELAY=-1
+    username: sa
+    password: ""
+
+eureka:
+  client:
+    enabled: false

@@ -1,0 +1,24 @@
+# Configuration de commande-service (base propre : commande_db)
+server:
+  port: ${PORT:8092}
+
+spring:
+  datasource:
+    url: jdbc:mysql://${DB_HOST:localhost}:3306/commande_db?${unishop.base.options}
+    username: ${unishop.base.utilisateur}
+    password: ${unishop.base.mot-de-passe}
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+    database-platform: ${DB_DIALECT:org.hibernate.dialect.MariaDBDialect}
+  cloud:
+    openfeign:
+      client:
+        config:
+          catalogue-service:
+            connect-timeout: 2000   # catalogue injoignable : échec rapide (HTTP 503) plutôt qu'attente
+            read-timeout: 5000
+
+unishop:
+  message: "Commandes UniShop - configuration fournie par config-service"

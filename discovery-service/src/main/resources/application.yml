@@ -1,0 +1,16 @@
+server:
+  port: 8761
+
+spring:
+  application:
+    name: discovery-service
+
+eureka:
+  client:
+    # Le serveur Eureka ne s'enregistre pas auprès de lui-même
+    register-with-eureka: false
+    fetch-registry: false
+  server:
+    # Retrait rapide des instances arrêtées (démonstration)
+    eviction-interval-timer-in-ms: 5000
+    enable-self-preservation: false

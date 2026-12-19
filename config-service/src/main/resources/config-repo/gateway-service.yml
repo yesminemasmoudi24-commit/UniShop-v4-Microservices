@@ -1,0 +1,20 @@
+# Configuration de la gateway : point d'entrée unique, même contrat d'API que UniShop v2
+server:
+  port: ${PORT:9999}
+
+spring:
+  cloud:
+    gateway:
+      server:
+        webflux:
+          routes:
+            # lb:// = l'adresse est résolue dans Eureka, avec répartition de charge entre instances
+            - id: catalogue
+              uri: lb://catalogue-service
+              predicates:
+                - Path=/api/produits/**
+            - id: commandes
+              uri: lb://commande-service
+              predicates:
+                - Path=/api/commandes/**
+          # Les endpoints /internal/** des services ne sont PAS routés : ils restent internes.

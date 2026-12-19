@@ -1,0 +1,28 @@
+# =====================================================================
+# Configuration COMMUNE à tous les microservices (servie par config-service)
+# =====================================================================
+eureka:
+  client:
+    service-url:
+      defaultZone: ${EUREKA_URL:http://localhost:8761/eureka}
+  instance:
+    # Déploiement local : les instances s'annoncent sous « localhost » (évite les adresses
+    # des cartes réseau virtuelles WSL/Docker). En conteneurs, EUREKA_HOSTNAME = nom du conteneur.
+    prefer-ip-address: false
+    hostname: ${EUREKA_HOSTNAME:localhost}
+    # Identifiant unique par instance : plusieurs instances d'un même service sont distinguées
+    instance-id: ${spring.application.name}:${server.port}
+    lease-renewal-interval-in-seconds: 5
+    lease-expiration-duration-in-seconds: 10
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+
+unishop:
+  base:
+    utilisateur: ${DB_USER:root}
+    mot-de-passe: ${DB_PASSWORD:}
+    options: useSSL=false&connectionTimeZone=LOCAL&allowPublicKeyRetrieval=true&characterEncoding=UTF-8&createDatabaseIfNotExist=true
